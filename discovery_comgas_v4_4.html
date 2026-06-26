@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Processo de Discovery — Comgás</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:      #1565A0;
+  --blue-dark: #0D4A7A;
+  --blue-mid:  #1a7abf;
+  --blue-light:#E8F4FC;
+  --blue-pale: #F0F7FD;
+  --green:     #4A8C2A;
+  --green-dark:#346120;
+  --green-light:#EAF4E0;
+  --white:     #ffffff;
+  --gray-bg:   #F4F5F7;
+  --gray-line: #DDE2E8;
+  --text:      #1A2332;
+  --text-mid:  #3D4F63;
+  --text-muted:#6B7A8D;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--gray-bg);
+  color: var(--text);
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--blue-dark);
+  padding: .875rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.site-header .logo-tag {
+  font-size: 10px;
+  background: var(--green);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+  letter-spacing: .05em;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, #1a7abf 100%);
+  color: #fff;
+  padding: 3.5rem 2rem 3rem;
+  text-align: center;
+}
+.hero .eyebrow {
+  display: inline-block;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.3);
+  padding: 4px 14px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: #C8E8FF;
+}
+.hero h1 { font-size: 35px; font-weight: 700; margin-bottom: .75rem; line-height: 1.2; }
+.hero p { font-size: 17.5px; color: #C8E8FF; max-width: 560px; margin: 0 auto; }
+
+
+
+/* MAIN */
+.wrap { max-width: 935px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+/* SECTION LABEL */
+.slabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: .6rem;
+  margin-top: 1.75rem;
+}
+
+/* DIVIDER */
+hr { border: none; border-top: 1px solid var(--gray-line); margin: 2rem 0; }
+
+/* PHASE HEADER */
+.phase-head {
+  background: var(--white);
+  border: 1px solid var(--gray-line);
+  border-left: 5px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.phase-badge {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.phase-head h2 { font-size: 22px; font-weight: 700; color: var(--blue-dark); margin-bottom: .2rem; }
+.phase-head p  { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+/* PILLS */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px;
+  background: var(--blue-light);
+  border: 1px solid #C0DCF2;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue-dark);
+}
+.pill i { font-size: 13px; color: var(--blue); }
+.pill.green { background: var(--green-light); border-color: #B5D99A; color: var(--green-dark); }
+.pill.green i { color: var(--green); }
+
+/* ARTIFACTS */
+.artifacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px; }
+.artifact {
+  background: var(--white);
+  border: 1px solid var(--gray-line);
+  border-radius: 8px;
+  padding: .875rem 1rem;
+}
+.artifact .a-top { display: flex; align-items: center; gap: 7px; margin-bottom: .4rem; }
+.artifact .a-top i { font-size: 17px; color: var(--blue); }
+.artifact .a-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.artifact .a-desc { font-size: 12px; color: var(--text-mid); line-height: 1.5; }
+
+/* PRINCIPLES */
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.principle { padding-left: 1rem; border-left: 3px solid var(--blue-mid); }
+.principle h4 { font-size: 13px; font-weight: 700; margin-bottom: .25rem; color: var(--blue-dark); }
+.principle p  { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+
+/* REFS */
+.refs { display: flex; flex-wrap: wrap; gap: 4px; }
+.ref {
+  padding: 2px 0;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  border: none;
+  background: none;
+}
+.ref::after { content: '·'; margin-left: 4px; color: var(--gray-line); }
+.ref:last-child::after { display: none; }
+.ref.intl { color: var(--text-muted); }
+.ref.br   { color: var(--text-muted); }
+
+/* LEGEND */
+.legend { display: none; }
+
+/* QUOTE */
+.quote {
+  background: var(--blue-pale);
+  border: 1px solid #C0DCF2;
+  border-left: 4px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.25rem;
+  margin-top: 1.25rem;
+}
+.quote p    { font-size: 13px; font-style: italic; color: var(--text); line-height: 1.7; }
+.quote cite { display: block; font-size: 11px; color: var(--text-muted); margin-top: .5rem; font-style: normal; }
+
+/* KPIS */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px; }
+.kpi {
+  background: var(--white);
+  border: 1px solid var(--gray-line);
+  border-top: 3px solid var(--blue);
+  border-radius: 0 0 8px 8px;
+  padding: 1rem;
+}
+.kpi .k-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.kpi .k-val   { font-size: 24px; font-weight: 700; color: var(--blue-dark); }
+.kpi .k-sub   { font-size: 11px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+
+/* HEART */
+.heart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.heart-card {
+  background: var(--blue-light);
+  border: 1px solid #C0DCF2;
+  border-radius: 8px;
+  padding: .875rem 1rem;
+}
+.heart-card i { font-size: 20px; color: var(--blue); display: block; margin-bottom: 6px; }
+.heart-card .hc-name { font-size: 13px; font-weight: 700; color: var(--blue-dark); margin-bottom: 3px; }
+.heart-card .hc-desc { font-size: 11px; color: var(--text-mid); line-height: 1.5; }
+
+/* MISTAKES */
+.mistake-pair { margin-bottom: 10px; }
+.mistake {
+  display: flex; gap: 10px;
+  padding: .875rem 1rem;
+  font-size: 13px; line-height: 1.6;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+.mistake.bad  { background: #FEF2F2; border: 1px solid #FECACA; }
+.mistake.good { background: #F0FDF4; border: 1px solid #BBF7D0; }
+.mistake > i  { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.mistake.bad  > i { color: #DC2626; }
+.mistake.good > i { color: #16A34A; }
+.mistake strong { display: block; font-weight: 700; margin-bottom: 2px; }
+
+/* ======= CTA BUTTON ======= */
+.example-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1.25rem;
+  padding: 10px 20px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .15s;
+}
+.example-btn:hover { background: var(--blue-dark); }
+.example-btn i { font-size: 15px; }
+
+/* ======= MODAL ======= */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(13,74,122,.55);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  animation: fadeUp .2s ease;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.modal-header {
+  background: var(--blue-dark);
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.modal-header-left .m-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #7EC8F0;
+  margin-bottom: 4px;
+}
+.modal-header-left h3 { font-size: 18px; font-weight: 700; }
+.modal-close {
+  background: rgba(255,255,255,.15);
+  border: none;
+  color: #fff;
+  width: 32px; height: 32px;
+  border-radius: 99px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+.modal-close:hover { background: rgba(255,255,255,.25); }
+.modal-body { padding: 1.5rem; }
+
+/* modal internals */
+.m-scenario {
+  background: var(--blue-pale);
+  border: 1px solid #C0DCF2;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.m-scenario .m-label {
+  font-size: 10px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--blue); margin-bottom: 5px;
+}
+.m-scenario p { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+.m-steps { display: flex; flex-direction: column; gap: 10px; margin: 1.25rem 0; }
+.m-step {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--white);
+  border: 1px solid var(--gray-line);
+  border-radius: 8px;
+  padding: .875rem 1rem;
+}
+.m-step-num {
+  width: 28px; height: 28px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 99px;
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.m-step-text strong { font-size: 13px; font-weight: 700; display: block; margin-bottom: 3px; }
+.m-step-text span   { font-size: 12px; color: var(--text-mid); line-height: 1.5; }
+
+.m-output {
+  background: var(--green-light);
+  border: 1px solid #B5D99A;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-top: 1.25rem;
+}
+.m-output .m-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); margin-bottom: 5px; }
+.m-output p { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+.m-tip {
+  display: flex; gap: 8px; align-items: flex-start;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  padding: .875rem 1rem;
+  margin-top: 10px;
+  font-size: 12px; color: #92400E; line-height: 1.6;
+}
+.m-tip i { font-size: 15px; color: #D97706; flex-shrink: 0; margin-top: 1px; }
+
+.m-quote {
+  border-left: 4px solid var(--blue-mid);
+  padding: .75rem 1rem;
+  margin-top: 1.25rem;
+  background: var(--blue-pale);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; font-style: italic; color: var(--text-mid);
+}
+.m-quote cite { display: block; font-size: 11px; color: var(--text-muted); margin-top: 4px; font-style: normal; }
+
+/* REFS badge mini */
+.refs-mini { display: flex; flex-wrap: wrap; gap: 5px; margin-top: .75rem; }
+.ref-mini {
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.ref-mini.intl { background: #E8F4FC; color: var(--blue-dark); }
+.ref-mini.br   { background: var(--green-light); color: var(--green-dark); }
+
+/* FOOTER */
+.footer {
+  border-top: 2px solid var(--blue);
+  padding-top: 2rem;
+  margin-top: 3rem;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.books { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .75rem; }
+.book {
+  padding: 4px 11px;
+  border: 1px solid var(--gray-line);
+  border-radius: 99px;
+  font-size: 12px;
+  color: var(--text-mid);
+  background: var(--white);
+}
+
+@media (max-width: 520px) {
+  .hero h1 { font-size: 24px; }
+  .phase-strip { gap: 0; }
+}
+
+/* STEP CARDS */
+.step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.1rem .75rem 1rem;
+  background: var(--cl, #E8F4FC);
+  border: 1.5px solid var(--c, #1565A0);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s, box-shadow .18s, background .18s;
+  cursor: pointer;
+  position: relative;
+}
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  background: #fff;
+}
+.step-card:active { transform: translateY(-1px); }
+.step-icon { margin-bottom: .6rem; }
+.step-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--c);
+  margin-bottom: 4px;
+}
+.step-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.step-desc {
+  font-size: 11px;
+  color: #3D4F63;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.step-tags {
+  font-size: 10px;
+  color: #6B7A8D;
+  line-height: 1.5;
+  border-top: 1px solid rgba(0,0,0,.08);
+  padding-top: 8px;
+  width: 100%;
+}
+.step-arrow {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #B0BAC8;
+  z-index: 1;
+  pointer-events: none;
+}
+.step-card:last-child .step-arrow { display: none; }
+@media (max-width: 600px) {
+  .step-arrow { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-img" style="height:32px;display:flex;align-items:center;">
+  <svg width="135" height="32" viewBox="0 0 334 80" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g clip-path="url(#clip0_149_2906)">
+<rect x="-166.993" y="-168.383" width="942.59" height="1939.17" fill="url(#pattern0_149_2906)"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M221.702 0.821568V3.85615C217.67 1.33232 213.006 -0.00439016 208.246 1.08324e-05C194.222 1.08324e-05 182.853 11.3408 182.853 25.3202C182.853 39.3034 194.222 50.6423 208.246 50.6423C213.187 50.6423 217.8 49.2305 221.702 46.788V53.3013C221.701 56.8597 220.283 60.272 217.759 62.788C215.236 65.304 211.814 66.7177 208.246 66.7182C205.391 66.7175 202.61 65.8115 200.305 64.1311C198 62.4507 196.291 60.083 195.424 57.3702L184.365 61.9387C187.906 71.6753 197.257 78.6234 208.246 78.6234C222.268 78.6234 233.631 67.2825 233.631 53.3013H233.66V0.821568H221.702ZM208.246 38.7409C204.677 38.7399 201.255 37.3254 198.733 34.8086C196.21 32.2918 194.793 28.8788 194.793 25.3202C194.794 22.6662 195.583 20.0718 197.062 17.8653C198.541 15.6588 200.643 13.9391 203.102 12.9239C205.561 11.9086 208.267 11.6434 210.877 12.1617C213.487 12.6799 215.885 13.9585 217.766 15.8356C219.648 17.7127 220.929 20.104 221.447 22.7072C221.966 25.3103 221.699 28.0084 220.68 30.4602C219.661 32.912 217.936 35.0074 215.722 36.4813C213.509 37.9553 210.907 38.7416 208.246 38.7409ZM72.2047 1.08324e-05C58.1808 1.08324e-05 46.8122 11.3427 46.8122 25.3221C46.8122 39.3034 58.1808 50.6442 72.2047 50.6442C86.2266 50.6442 97.5897 39.3034 97.5897 25.3221C97.5897 11.3408 86.2266 1.08324e-05 72.2047 1.08324e-05ZM72.2047 38.7409C70.4378 38.7406 68.6883 38.3933 67.0561 37.7188C65.4239 37.0444 63.9408 36.0559 62.6917 34.8098C61.4425 33.5638 60.4517 32.0846 59.7758 30.4567C59.0998 28.8288 58.7521 27.084 58.7523 25.3221C58.7523 22.668 59.5416 20.0734 61.0203 17.8666C62.4991 15.6599 64.6008 13.9399 67.0598 12.9244C69.5188 11.9089 72.2246 11.6434 74.8349 12.1614C77.4452 12.6795 79.8428 13.9579 81.7245 15.8349C83.6062 17.7119 84.8875 20.1033 85.4063 22.7065C85.9251 25.3097 85.6581 28.0079 84.6391 30.4598C83.62 32.9117 81.8948 35.0072 79.6814 36.4812C77.4681 37.9552 74.8662 38.7416 72.2047 38.7409ZM25.3906 11.9033C27.6324 11.903 29.8387 12.4621 31.8085 13.5296C33.7782 14.5971 35.4489 16.139 36.6683 18.015L45.2072 9.50157C42.8321 6.53501 39.8171 4.14029 36.3863 2.49534C32.9556 0.850387 29.1973 -0.00251159 25.3906 1.08324e-05C11.3686 1.08324e-05 0 11.3427 0 25.3221C0 39.3034 11.3686 50.6423 25.3906 50.6423C33.4081 50.6423 40.5574 46.9324 45.2072 41.1389L36.6683 32.6273C35.4496 34.5041 33.7792 36.0468 31.8093 37.1147C29.8394 38.1826 27.6327 38.7416 25.3906 38.7409C21.8218 38.7409 18.3992 37.3271 15.8757 34.8106C13.3522 32.2941 11.9345 28.881 11.9345 25.3221C11.9345 21.7632 13.3522 18.3501 15.8757 15.8336C18.3992 13.3171 21.8218 11.9033 25.3906 11.9033Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M264.06 0C250.038 0 238.668 11.3408 238.668 25.3221C238.668 39.3034 250.038 50.6442 264.06 50.6442C278.082 50.6442 289.445 39.3034 289.445 25.3221V0H264.062H264.06ZM277.518 25.3221C277.518 28.8805 276.101 32.2931 273.578 34.8093C271.055 37.3254 267.632 38.739 264.064 38.739C260.496 38.739 257.074 37.3254 254.551 34.8093C252.027 32.2931 250.61 28.8805 250.61 25.3221C250.609 21.7635 252.026 18.3505 254.549 15.8337C257.072 13.3169 260.494 11.9025 264.062 11.9015H277.518V25.3221Z" fill="#7FC241"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M172.321 5.13843C168.869 1.69862 164.539 0 158.894 0C153.328 0 146.459 2.92171 142.77 9.41645C140.221 4.11519 134.827 0 128.479 0C123.573 0 118.953 2.13346 115.153 6.39852V0.821557H102.597V49.5469H115.153V22.7001C115.244 18.8662 116.4 16.6236 118.322 14.6418C120.248 12.662 122.718 12.0014 125.338 12.0014C130.642 12.0014 133.671 16.2665 133.671 23.1276V49.5469H146.227V22.7001C146.316 18.8662 147.475 16.6236 149.396 14.6418C151.322 12.662 153.792 12.0014 156.413 12.0014C161.716 12.0014 164.745 16.2665 164.745 23.1276V49.5469H177.85V20.1078C177.85 13.5261 175.77 8.58194 172.321 5.13843ZM326.92 24.3377C324.812 23.0943 319.667 21.1828 315.368 19.5508C308.508 16.9492 306.966 15.2173 307.185 13.4243C307.395 11.7238 310.21 10.4452 314.589 10.6543C318.968 10.8616 322.63 11.5906 328.019 13.8314L332.184 4.12629C325.788 1.22123 319.923 0 315.431 0C308.139 0 303.938 1.15092 300.034 4.01527C296.134 6.87776 294.451 10.423 294.451 15.0193C294.451 19.5564 297.535 23.518 301.663 26.0104C303.682 27.2316 306.662 28.8914 311.438 30.5364C314.446 31.5726 316.29 32.0999 317.851 32.9159C319.502 33.7819 320.003 34.7755 320.003 35.932C320.003 37.3716 318.253 39.1738 313.978 39.1738C308.727 39.1738 302.418 37.2384 296.809 33.9891L291.395 44.1883C295.16 46.5364 297.301 47.4634 301.403 48.7735C305.504 50.078 309.462 50.7348 313.282 50.7348C319.01 50.7348 323.751 49.2286 327.594 46.3495C330.906 43.8663 333.049 39.9824 333.049 35.1308C333.049 31.184 331.644 27.1188 326.92 24.3377Z" fill="white"/>
+</g>
+<defs>
+<pattern id="pattern0_149_2906" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_149_2906" transform="scale(0.0019685 0.000954198)"/>
+</pattern>
+<clipPath id="clip0_149_2906">
+<rect width="333.989" height="79.5652" fill="white"/>
+</clipPath>
+<image id="image0_149_2906" width="508" height="1048" preserveAspectRatio="none" xlink:href="data:image/png;base64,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CBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIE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"/>
+</defs>
+
+  </svg>
+</div>
+  <div class="logo-tag">Discovery</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">Framework de produto</div>
+  <h1>Processo de Discovery</h1>
+  <p>Encontrando as Necessidades Reais dos Usuários</p>
+</div>
+
+
+
+<!-- DIAGRAM OVERVIEW -->
+<div style="background:#fff;border-bottom:3px solid #1565A0;padding:2rem 1.5rem 1.5rem;">
+  <div style="max-width:935px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B7A8D;margin-bottom:1.25rem;">Visão geral do processo — clique para ir à etapa</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+
+      <a href="#phase1" class="step-card" style="--c:#1565A0;--cl:#E8F4FC;">
+        <div class="step-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1565A0" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="5"/><circle cx="14" cy="14" r="1.5" fill="#1565A0" stroke="none"/><line x1="14" y1="2" x2="14" y2="8"/>
+          </svg>
+        </div>
+        <div class="step-num">01</div>
+        <div class="step-title">Alinhamento</div>
+        <div class="step-desc">Definir o problema e critérios de sucesso</div>
+        <div class="step-tags">Problem Statement · Opportunity Tree</div>
+        <div class="step-arrow">→</div>
+      </a>
+
+      <a href="#phase2" class="step-card" style="--c:#1A7ABF;--cl:#E3F2FC;">
+        <div class="step-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1A7ABF" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="8"/><line x1="18" y1="18" x2="26" y2="26"/>
+          </svg>
+        </div>
+        <div class="step-num">02</div>
+        <div class="step-title">Pesquisa</div>
+        <div class="step-desc">Entender usuários em contexto real</div>
+        <div class="step-tags">Entrevistas · Shadowing · Surveys</div>
+        <div class="step-arrow">→</div>
+      </a>
+
+      <a href="#phase3" class="step-card" style="--c:#1E8E8E;--cl:#E0F5F5;">
+        <div class="step-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1E8E8E" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="14" cy="9" r="4"/><circle cx="6" cy="21" r="4"/><circle cx="22" cy="21" r="4"/>
+            <line x1="11" y1="12" x2="8" y2="18"/><line x1="17" y1="12" x2="20" y2="18"/><line x1="10" y1="21" x2="18" y2="21"/>
+          </svg>
+        </div>
+        <div class="step-num">03</div>
+        <div class="step-title">Síntese</div>
+        <div class="step-desc">Transformar dados em insights acionáveis</div>
+        <div class="step-tags">Affinity map · Journey map · HMW</div>
+        <div class="step-arrow">→</div>
+      </a>
+
+      <a href="#phase4" class="step-card" style="--c:#2E9E5A;--cl:#E2F5EA;">
+        <div class="step-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#2E9E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4C9 4 6 8 6 13c0 4 3 7 5 9v2h6v-2c2-2 5-5 5-9 0-5-3-9-8-9z"/>
+            <line x1="11" y1="24" x2="17" y2="24"/><line x1="14" y1="10" x2="14" y2="17"/>
+          </svg>
+        </div>
+        <div class="step-num">04</div>
+        <div class="step-title">Ideação</div>
+        <div class="step-desc">Gerar e priorizar soluções em equipe</div>
+        <div class="step-tags">Crazy 8s · Dot voting · ICE scoring</div>
+        <div class="step-arrow">→</div>
+      </a>
+
+      <a href="#phase5" class="step-card" style="--c:#4A8C2A;--cl:#EAF4E0;">
+        <div class="step-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#4A8C2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="4" width="16" height="20" rx="3"/>
+            <line x1="10" y1="12" x2="18" y2="12"/>
+            <polyline points="10,18 13,22 19,14"/>
+          </svg>
+        </div>
+        <div class="step-num">05</div>
+        <div class="step-title">Validação</div>
+        <div class="step-desc">Testar hipóteses antes de desenvolver</div>
+        <div class="step-tags">Protótipo · Wizard of Oz · Testes</div>
+        <div class="step-arrow">→</div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- INTRO PRINCIPLES -->
+  <div class="slabel">Por que fazer discovery</div>
+  <div class="principles">
+    <div class="principle">
+      <h4>Problema antes de solução</h4>
+      <p>Nunca entrar em discovery com uma solução em mente. O objetivo é entender o problema primeiro.</p>
+    </div>
+    <div class="principle">
+      <h4>Evidências, não opiniões</h4>
+      <p>Decisões baseadas em dados de usuários reais — não na opinião do stakeholder mais vocal.</p>
+    </div>
+    <div class="principle">
+      <h4>Aprender rápido e barato</h4>
+      <p>Descobrir que uma ideia não funciona na validação custa 10× menos do que no lançamento.</p>
+    </div>
+    <div class="principle">
+      <h4>Time, não pessoa</h4>
+      <p>PM, Design e Engenharia participam desde o início — não em silos sequenciais.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PHASE 1 -->
+  <div id="phase1" class="phase-head">
+    <div class="phase-badge">01</div>
+    <div>
+      <h2>Alinhamento</h2>
+      <p>Antes de falar com qualquer usuário, o time precisa concordar sobre qual problema está tentando resolver, para quem, e como saberá se foi bem-sucedido.</p>
+    </div>
+  </div>
+
+  <div class="slabel">Atividades desta fase</div>
+  <div class="pills">
+    <span class="pill"><i class="ti ti-target" aria-hidden="true"></i> Problem Statement</span>
+    <span class="pill"><i class="ti ti-hierarchy" aria-hidden="true"></i> Opportunity Tree</span>
+    <span class="pill"><i class="ti ti-users" aria-hidden="true"></i> Mapa de stakeholders</span>
+    <span class="pill"><i class="ti ti-checklist" aria-hidden="true"></i> Critérios de sucesso</span>
+    <span class="pill"><i class="ti ti-list" aria-hidden="true"></i> Research brief</span>
+    <span class="pill"><i class="ti ti-calendar" aria-hidden="true"></i> Kickoff meeting</span>
+  </div>
+
+  <div class="slabel">Artefatos entregues</div>
+  <div class="artifacts">
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-file-description" aria-hidden="true"></i><span class="a-name">Problem Statement</span></div>
+      <div class="a-desc">1–2 parágrafos definindo o problema, quem ele afeta e o impacto de não resolvê-lo. Sem mencionar soluções.</div>
+    </div>
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-hierarchy" aria-hidden="true"></i><span class="a-name">Opportunity Tree</span></div>
+      <div class="a-desc">Mapa visual ligando resultado de negócio → oportunidades de usuário → soluções potenciais.</div>
+    </div>
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-table" aria-hidden="true"></i><span class="a-name">Research Brief</span></div>
+      <div class="a-desc">Perguntas de pesquisa, perfis-alvo, métodos previstos e cronograma aprovado pelos stakeholders.</div>
+    </div>
+    <div class="artifact">
+      <div class="a-top">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="#1565A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><rect x="2" y="2" width="13" height="13" rx="2"/><line x1="2" y1="7" x2="15" y2="7"/><line x1="7" y1="2" x2="7" y2="15"/></svg>
+        <span class="a-name">Matriz CSD</span>
+      </div>
+      <div class="a-desc">Mapeia coletivamente <strong>C</strong>ertezas, <strong>S</strong>uposições e <strong>D</strong>úvidas do time antes da pesquisa, transformando dúvidas prioritárias em perguntas do Research Brief.</div>
+    </div>
+  </div>
+
+  <div class="slabel" style="margin-top:1.25rem;opacity:.55">Referências de mercado</div>
+  <div class="legend">
+    <span><div class="ldot" style="background:#1565A0"></div>Internacional</span>
+    <span><div class="ldot" style="background:#4A8C2A"></div>Nacional</span>
+  </div>
+  <div class="refs">
+    <span class="ref intl">Amazon — Working Backwards (PR/FAQ)</span>
+    <span class="ref intl">Google — HEART para critérios de sucesso</span>
+    <span class="ref br">Nubank — Trio PM + Design + Eng desde o dia 1</span>
+    <span class="ref br">Itaú — Design Thinking com briefing estruturado</span>
+  </div>
+
+  <button class="example-btn" onclick="openModal('modal1')">
+    <i class="ti ti-player-play" aria-hidden="true"></i> Ver exemplo prático desta fase
+  </button>
+
+  <hr>
+
+  <!-- PHASE 2 -->
+  <div id="phase2" class="phase-head">
+    <div class="phase-badge">02</div>
+    <div>
+      <h2>Pesquisa</h2>
+      <p>A fase mais intensa do discovery. Combina métodos qualitativos (para entender o porquê) com quantitativos (para entender o quanto).</p>
+    </div>
+  </div>
+
+  <div class="slabel">Métodos qualitativos</div>
+  <div class="pills">
+    <span class="pill"><i class="ti ti-microphone" aria-hidden="true"></i> Entrevistas em profundidade</span>
+    <span class="pill"><i class="ti ti-map-pin" aria-hidden="true"></i> Pesquisa contextual</span>
+    <span class="pill"><i class="ti ti-eye" aria-hidden="true"></i> Shadowing / observação</span>
+    <span class="pill"><i class="ti ti-users-group" aria-hidden="true"></i> Focus group</span>
+    <span class="pill"><i class="ti ti-device-mobile" aria-hidden="true"></i> Diary studies</span>
+    <span class="pill"><i class="ti ti-walk" aria-hidden="true"></i> Field visit / GEMBA</span>
+  </div>
+
+  <div class="slabel">Métodos quantitativos</div>
+  <div class="pills">
+    <span class="pill green"><i class="ti ti-chart-bar" aria-hidden="true"></i> Análise de dados de uso</span>
+    <span class="pill green"><i class="ti ti-clipboard-list" aria-hidden="true"></i> Surveys (NPS, CSAT)</span>
+    <span class="pill green"><i class="ti ti-funnel" aria-hidden="true"></i> Análise de funil</span>
+    <span class="pill green"><i class="ti ti-activity" aria-hidden="true"></i> Heatmaps / session replay</span>
+    <span class="pill green"><i class="ti ti-trending-up" aria-hidden="true"></i> Benchmarking competitivo</span>
+    <span class="pill green"><i class="ti ti-headset" aria-hidden="true"></i> Tickets de suporte</span>
+  </div>
+
+  <div class="slabel">Boas práticas de entrevista</div>
+  <div class="principles">
+    <div class="principle">
+      <h4>Pergunte sobre o passado</h4>
+      <p>Prefira "me conta a última vez que você fez X" a "o que você faria se...". Comportamento real bate intenção declarada.</p>
+    </div>
+    <div class="principle">
+      <h4>Regra dos 5 porquês</h4>
+      <p>Não pare na primeira resposta. Aprofunde até chegar na motivação real por trás do comportamento.</p>
+    </div>
+    <div class="principle">
+      <h4>Mostre, não conte</h4>
+      <p>Peça para demonstrar como faz algo hoje. Observação vale mais do que relato verbal.</p>
+    </div>
+    <div class="principle">
+      <h4>6–8 entrevistas por segmento</h4>
+      <p>Com esse número você começa a ouvir temas recorrentes. Para segmentos distintos, repita o ciclo.</p>
+    </div>
+  </div>
+
+  <div class="slabel" style="margin-top:1.25rem;opacity:.55">Referências de mercado</div>
+  <div class="refs">
+    <span class="ref intl">Spotify — Pesquisador dedicado por squad</span>
+    <span class="ref intl">Airbnb — Visitas domiciliares a anfitriões</span>
+    <span class="ref br">iFood — Pesquisa contextual com entregadores no campo</span>
+    <span class="ref br">Nubank — CX como fonte contínua de dados qualitativos</span>
+    <span class="ref intl">IDEO — GEMBA visits como prática padrão</span>
+  </div>
+
+  <button class="example-btn" onclick="openModal('modal2')">
+    <i class="ti ti-player-play" aria-hidden="true"></i> Ver exemplo prático desta fase
+  </button>
+
+  <hr>
+
+  <!-- PHASE 3 -->
+  <div id="phase3" class="phase-head">
+    <div class="phase-badge">03</div>
+    <div>
+      <h2>Síntese</h2>
+      <p>Transformar horas de entrevistas e dados em insights claros que o time inteiro consiga entender e usar para tomar decisões.</p>
+    </div>
+  </div>
+
+  <div class="slabel">Ferramentas</div>
+  <div class="pills">
+    <span class="pill"><i class="ti ti-notes" aria-hidden="true"></i> Affinity mapping</span>
+    <span class="pill"><i class="ti ti-route" aria-hidden="true"></i> Journey map</span>
+    <span class="pill"><i class="ti ti-user-circle" aria-hidden="true"></i> Personas</span>
+    <span class="pill"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs to be Done</span>
+    <span class="pill"><i class="ti ti-question-mark" aria-hidden="true"></i> HMW statements</span>
+    <span class="pill"><i class="ti ti-chart-dots" aria-hidden="true"></i> Opportunity scoring</span>
+  </div>
+
+  <div class="slabel">Artefatos entregues</div>
+  <div class="artifacts">
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-route" aria-hidden="true"></i><span class="a-name">Mapa de jornada</span></div>
+      <div class="a-desc">Visualização end-to-end: ações, emoções, pontos de contato e dores em cada etapa.</div>
+    </div>
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-file-text" aria-hidden="true"></i><span class="a-name">Insights report</span></div>
+      <div class="a-desc">5–10 insights priorizados, cada um embasado por evidências diretas das pesquisas.</div>
+    </div>
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-question-mark" aria-hidden="true"></i><span class="a-name">HMW statements</span></div>
+      <div class="a-desc">Reformula problemas como oportunidades de design para alimentar a fase de ideação.</div>
+    </div>
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-user" aria-hidden="true"></i><span class="a-name">Personas / JTBD</span></div>
+      <div class="a-desc">Perfis baseados em dados reais dos usuários e das "tarefas" que tentam realizar.</div>
+    </div>
+  </div>
+
+  <div class="slabel" style="margin-top:1.25rem;opacity:.55">Referências de mercado</div>
+  <div class="refs">
+    <span class="ref intl">Google Ventures — Affinity mapping no dia 2 do Design Sprint</span>
+    <span class="ref intl">Intercom — Jobs to be Done como framework central</span>
+    <span class="ref br">Conta Azul — Journey maps como artefato padrão</span>
+    <span class="ref intl">IBM Design — Enterprise Design Thinking com HMW</span>
+  </div>
+
+  <button class="example-btn" onclick="openModal('modal3')">
+    <i class="ti ti-player-play" aria-hidden="true"></i> Ver exemplo prático desta fase
+  </button>
+
+  <hr>
+
+  <!-- PHASE 4 -->
+  <div id="phase4" class="phase-head">
+    <div class="phase-badge">04</div>
+    <div>
+      <h2>Ideação</h2>
+      <p>Com problemas bem definidos e insights em mãos, o time gera e converge em soluções potenciais. A chave é separar divergência de convergência.</p>
+    </div>
+  </div>
+
+  <div class="slabel">Divergência — gerar ideias</div>
+  <div class="pills">
+    <span class="pill"><i class="ti ti-brain" aria-hidden="true"></i> Crazy 8s</span>
+    <span class="pill"><i class="ti ti-pencil" aria-hidden="true"></i> Sketching individual</span>
+    <span class="pill"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i> SCAMPER</span>
+    <span class="pill"><i class="ti ti-stack" aria-hidden="true"></i> Analogias de outros setores</span>
+    <span class="pill"><i class="ti ti-star" aria-hidden="true"></i> Lightning demos</span>
+  </div>
+
+  <div class="slabel">Convergência — priorizar</div>
+  <div class="pills">
+    <span class="pill green"><i class="ti ti-point" aria-hidden="true"></i> Dot voting</span>
+    <span class="pill green"><i class="ti ti-chart-pie" aria-hidden="true"></i> ICE scoring</span>
+    <span class="pill green"><i class="ti ti-layout-2" aria-hidden="true"></i> Impact vs. Effort matrix</span>
+    <span class="pill green"><i class="ti ti-arrows-sort" aria-hidden="true"></i> MoSCoW</span>
+    <span class="pill green"><i class="ti ti-flag" aria-hidden="true"></i> Definição de MVP</span>
+  </div>
+
+  <div class="slabel">Boas práticas</div>
+  <div class="principles">
+    <div class="principle">
+      <h4>Quantidade antes de qualidade</h4>
+      <p>Metas de volume (8 ideias em 8 min) desbloqueiam criatividade e evitam ancoragem prematura.</p>
+    </div>
+    <div class="principle">
+      <h4>Individual antes de grupo</h4>
+      <p>Ideação individual primeiro, depois convergência. Brainstorming em grupo puro gera ancoragem.</p>
+    </div>
+    <div class="principle">
+      <h4>Diversidade de perspectivas</h4>
+      <p>Inclua alguém de fora do time — atendimento, dados, vendas. Perspectivas diferentes geram melhores ideias.</p>
+    </div>
+    <div class="principle">
+      <h4>Hipótese, não decisão</h4>
+      <p>A saída são hipóteses a testar, não decisões finais. Isso libera o time de defender ideias prematuramente.</p>
+    </div>
+  </div>
+
+  <div class="slabel" style="margin-top:1.25rem;opacity:.55">Referências de mercado</div>
+  <div class="refs">
+    <span class="ref intl">Google Ventures — Design Sprint em 5 dias</span>
+    <span class="ref intl">IDEO — "Build on the ideas of others"</span>
+    <span class="ref br">iFood — Hack weeks multidisciplinares</span>
+    <span class="ref br">Mercado Livre — ICE scoring como padrão</span>
+    <span class="ref intl">Atlassian — Técnicas lúdicas de ideação</span>
+  </div>
+
+  <button class="example-btn" onclick="openModal('modal4')">
+    <i class="ti ti-player-play" aria-hidden="true"></i> Ver exemplo prático desta fase
+  </button>
+
+  <hr>
+
+  <!-- PHASE 5 -->
+  <div id="phase5" class="phase-head">
+    <div class="phase-badge">05</div>
+    <div>
+      <h2>Validação</h2>
+      <p>Testar as hipóteses mais arriscadas antes de escrever qualquer linha de código. O objetivo é aprender, não confirmar.</p>
+    </div>
+  </div>
+
+  <div class="slabel">Tipos de protótipo por fidelidade</div>
+  <div class="artifacts">
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-pencil" aria-hidden="true"></i><span class="a-name">Papel / wireframe</span></div>
+      <div class="a-desc">Para testar fluxos e arquitetura de informação. Barato, rápido, fácil de descartar.</div>
+    </div>
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-click" aria-hidden="true"></i><span class="a-name">Protótipo clicável</span></div>
+      <div class="a-desc">Figma ou similar. Testa navegação e UX sem código. Padrão para testes de usabilidade.</div>
+    </div>
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-world" aria-hidden="true"></i><span class="a-name">Wizard of Oz</span></div>
+      <div class="a-desc">Simula funcionalidade com processo manual. Valida demanda sem construir o produto.</div>
+    </div>
+    <div class="artifact">
+      <div class="a-top"><i class="ti ti-flask" aria-hidden="true"></i><span class="a-name">Concierge MVP</span></div>
+      <div class="a-desc">Entrega a proposta de valor manualmente. Aprende o que é importante antes de automatizar.</div>
+    </div>
+  </div>
+
+  <div class="slabel">Boas práticas</div>
+  <div class="principles">
+    <div class="principle">
+      <h4>Hipótese clara antes do teste</h4>
+      <p>"Acreditamos que [usuário] vai [fazer X] porque [motivo]. Saberemos que é verdade quando [métrica]."</p>
+    </div>
+    <div class="principle">
+      <h4>Usuários reais do segmento</h4>
+      <p>Nunca teste com colegas. Recrutamento criterioso define a qualidade do aprendizado.</p>
+    </div>
+    <div class="principle">
+      <h4>Observe, não conduza</h4>
+      <p>Dê tarefas, não instruções. Observe onde a pessoa trava — não diga o que fazer.</p>
+    </div>
+    <div class="principle">
+      <h4>5 usuários para usabilidade</h4>
+      <p>Nielsen: 5 usuários descobrem 85% dos problemas. Não espere ter 50 para iterar.</p>
+    </div>
+  </div>
+
+  <div class="slabel" style="margin-top:1.25rem;opacity:.55">Referências de mercado</div>
+  <div class="refs">
+    <span class="ref intl">Airbnb — Fundadores fotografaram os primeiros apartamentos pessoalmente</span>
+    <span class="ref intl">Dropbox — Vídeo de demo validou demanda antes do código</span>
+    <span class="ref br">Nubank — Lista de espera antes do lançamento do cartão</span>
+    <span class="ref intl">Spotify — Test weeks internas antes de ir ao mercado</span>
+    <span class="ref br">99 — Testes com motoristas para validar novos fluxos</span>
+  </div>
+
+  <div class="quote">
+    <p>O risco não é lançar rápido. O risco é construir a coisa certa de forma lenta demais para importar. Validação rápida é seguro de risco de produto.</p>
+    <cite>— Eric Ries, The Lean Startup</cite>
+  </div>
+
+  <button class="example-btn" onclick="openModal('modal5')">
+    <i class="ti ti-player-play" aria-hidden="true"></i> Ver exemplo prático desta fase
+  </button>
+
+  <hr>
+
+  <!-- METRICS -->
+  <div id="metrics" class="phase-head" style="border-left-color:var(--green)">
+    <div class="phase-badge" style="background:var(--green)"><i class="ti ti-chart-bar" style="font-size:18px" aria-hidden="true"></i></div>
+    <div>
+      <h2 style="color:var(--green-dark)">Métricas de Discovery</h2>
+      <p>Como saber se o processo está funcionando? Meça a saúde do processo, não apenas os outputs.</p>
+    </div>
+  </div>
+
+  <div class="slabel">Indicadores de processo</div>
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">Entrevistas por sprint</div>
+      <div class="k-val">≥ 2</div>
+      <div class="k-sub">Mínimo para manter contato contínuo com usuários reais</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Hipóteses testadas</div>
+      <div class="k-val">&gt; 70%</div>
+      <div class="k-sub">Das priorizadas, quantas chegam à validação efetiva</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Discovery → dev</div>
+      <div class="k-val">&lt; 6 sem</div>
+      <div class="k-sub">Do problema identificado ao início do desenvolvimento</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Falhas em produção</div>
+      <div class="k-val">&lt; 20%</div>
+      <div class="k-sub">Features que não atingem o resultado esperado</div>
+    </div>
+  </div>
+
+  <div class="slabel">Framework HEART (Google)</div>
+  <div class="heart-grid">
+    <div class="heart-card"><i class="ti ti-heart" aria-hidden="true"></i><div class="hc-name">Happiness</div><div class="hc-desc">Satisfação do usuário. NPS, CSAT, ratings.</div></div>
+    <div class="heart-card"><i class="ti ti-trending-up" aria-hidden="true"></i><div class="hc-name">Engagement</div><div class="hc-desc">Nível de envolvimento. DAU/MAU, sessões.</div></div>
+    <div class="heart-card"><i class="ti ti-user-plus" aria-hidden="true"></i><div class="hc-name">Adoption</div><div class="hc-desc">Novos usuários. Taxa de ativação.</div></div>
+    <div class="heart-card"><i class="ti ti-refresh" aria-hidden="true"></i><div class="hc-name">Retention</div><div class="hc-desc">Usuários que voltam. Churn, cohorts.</div></div>
+    <div class="heart-card"><i class="ti ti-check" aria-hidden="true"></i><div class="hc-name">Task Success</div><div class="hc-desc">Eficácia em tarefas. Taxa de conclusão.</div></div>
+  </div>
+
+  <hr>
+
+  <!-- PITFALLS -->
+  <div id="pitfalls" class="phase-head" style="border-left-color:#DC2626">
+    <div class="phase-badge" style="background:#DC2626"><i class="ti ti-alert-triangle" style="font-size:18px" aria-hidden="true"></i></div>
+    <div>
+      <h2 style="color:#991B1B">Erros comuns</h2>
+      <p>Os problemas mais recorrentes em processos de discovery e o que as melhores empresas fazem diferente.</p>
+    </div>
+  </div>
+
+  <div class="mistake-pair">
+    <div class="mistake bad"><i class="ti ti-x" aria-hidden="true"></i><div><strong>Discovery como validação de solução já decidida</strong>Quando a solução já foi escolhida, o discovery vira teatro. Usuários são entrevistados para confirmar, não para descobrir.</div></div>
+    <div class="mistake good"><i class="ti ti-check" aria-hidden="true"></i><div><strong>Use Opportunity Tree para separar problema de solução</strong>Qualquer solução deve ser hipótese, não decisão. Explore oportunidades antes de comprometer com uma direção.</div></div>
+  </div>
+  <div class="mistake-pair">
+    <div class="mistake bad"><i class="ti ti-x" aria-hidden="true"></i><div><strong>Pesquisa com as pessoas erradas</strong>Entrevistar só usuários satisfeitos cria viés de sobrevivência. Os problemas reais estão em quem desistiu.</div></div>
+    <div class="mistake good"><i class="ti ti-check" aria-hidden="true"></i><div><strong>Inclua churned users, non-users e edge cases</strong>Quem abandonou tem os insights mais valiosos. Mix de ativos, inativos e prospects.</div></div>
+  </div>
+  <div class="mistake-pair">
+    <div class="mistake bad"><i class="ti ti-x" aria-hidden="true"></i><div><strong>Discovery sem engenharia na sala</strong>Quando só PM e Design participam, soluções impraticáveis chegam ao refinamento e são descartadas.</div></div>
+    <div class="mistake good"><i class="ti ti-check" aria-hidden="true"></i><div><strong>Time trio (PM + Design + Tech) desde o início</strong>Engenharia co-cria e valida viabilidade técnica já na ideação, não depois.</div></div>
+  </div>
+  <div class="mistake-pair">
+    <div class="mistake bad"><i class="ti ti-x" aria-hidden="true"></i><div><strong>Insights que ficam num relatório de PDF</strong>Discovery que termina num documento de 40 slides que ninguém lê é tempo jogado fora.</div></div>
+    <div class="mistake good"><i class="ti ti-check" aria-hidden="true"></i><div><strong>Repositório vivo de insights (Dovetail, Notion)</strong>Insights pesquisáveis, conectados a decisões e atualizáveis continuamente por todo o time.</div></div>
+  </div>
+  <div class="mistake-pair">
+    <div class="mistake bad"><i class="ti ti-x" aria-hidden="true"></i><div><strong>Pular direto para protótipo de alta fidelidade</strong>Times que passam semanas em Figma polido antes de qualquer teste resistem a mudanças.</div></div>
+    <div class="mistake good"><i class="ti ti-check" aria-hidden="true"></i><div><strong>Comece pelo mais rude possível</strong>Papel e caneta resolvem 80% das dúvidas de fluxo. Aumente a fidelidade só onde a pesquisa exige.</div></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="slabel" style="margin-top:0">Referências bibliográficas</div>
+    <div class="books">
+      <span class="book">Teresa Torres — Continuous Discovery Habits</span>
+      <span class="book">Marty Cagan — Inspired</span>
+      <span class="book">Eric Ries — The Lean Startup</span>
+      <span class="book">Jake Knapp — Sprint</span>
+      <span class="book">Clayton Christensen — Jobs to be Done</span>
+      <span class="book">Nielsen Norman Group — Research Methods</span>
+    </div>
+    <p style="margin-top:1.25rem;font-size:11px;color:#B0BAC8">Azul = referência internacional · Verde = referência nacional brasileira</p>
+  </footer>
+
+</div><!-- /wrap -->
+
+<!-- ===================== MODALS ===================== -->
+
+<!-- MODAL 1 — ALINHAMENTO -->
+<div id="modal1" class="modal-overlay" onclick="closeOnOverlay(event, 'modal1')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="m-eyebrow">Fase 01 — Exemplo prático</div>
+        <h3>Alinhamento na prática</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal1')" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-scenario">
+        <div class="m-label">Contexto</div>
+        <p>O time do Gaspar recebe uma demanda: <strong>"aumentar a conversão de leads de Prédios"</strong>. Antes de sair pesquisando ou desenhando telas, o time para para se alinhar.</p>
+      </div>
+      <div class="m-steps">
+        <div class="m-step">
+          <div class="m-step-num">1</div>
+          <div class="m-step-text">
+            <strong>Kickoff meeting (90 min)</strong>
+            <span>PM, Design e Tech Lead se reúnem. A pergunta central: "O que exatamente não está funcionando na jornada de Prédios?" Ninguém propõe solução ainda.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">2</div>
+          <div class="m-step-text">
+            <strong>Problem Statement escrito coletivamente</strong>
+            <span>"Consultores de Prédios têm dificuldade em apresentar a proposta de valor do gás para síndicos, resultando em baixa taxa de agendamento de visita técnica (atualmente X%). O impacto é perda de Y contratos/mês."</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">3</div>
+          <div class="m-step-text">
+            <strong>Opportunity Tree desenhado</strong>
+            <span>Resultado desejado: "aumentar agendamentos em 30%". Oportunidades mapeadas: síndicos não entendem o custo-benefício; consultores chegam sem dados personalizados; processo de follow-up é manual e lento.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">4</div>
+          <div class="m-step-text">
+            <strong>Research Brief aprovado</strong>
+            <span>Perguntas de pesquisa definidas, perfis recrutados (5 consultores, 5 síndicos), métodos escolhidos (entrevistas + shadowing), 2 semanas de prazo. Aprovado pelo LD.</span>
+          </div>
+        </div>
+      </div>
+      <div class="m-output">
+        <div class="m-label">Saída desta fase</div>
+        <p>Um documento de 1 página com o Problem Statement, o Opportunity Tree e o Research Brief. O time sabe exatamente o que pesquisar — e o que <em>não</em> pesquisar.</p>
+      </div>
+      <div class="m-tip">
+        <i class="ti ti-bulb" aria-hidden="true"></i>
+        <span><strong>Dica Amazon:</strong> escreva o press release do produto antes de qualquer reunião de pesquisa. Se o time não consegue descrever o sucesso, ainda não está pronto para pesquisar.</span>
+      </div>
+      <div class="m-quote">
+        <p>Trabalhamos de trás para frente a partir do cliente. Começamos escrevendo o press release do produto antes de construir qualquer coisa.</p>
+        <cite>— Prática Amazon, "Working Backwards"</cite>
+      </div>
+      <div style="border-top:1px solid #DDE2E8;margin:1.5rem 0 1rem;"></div>
+
+      <div class="m-label" style="color:#1565A0;font-size:11px;margin-bottom:.5rem;">Matriz CSD — como aplicar nesta fase</div>
+      <p style="font-size:13px;color:#3D4F63;line-height:1.6;margin-bottom:1rem;">A <strong>Matriz CSD</strong> (Certezas, Suposições e Dúvidas) é preenchida no kickoff para que o time mapeie coletivamente o que já sabe, o que acredita e o que ainda precisa descobrir. As dúvidas priorizadas viram as perguntas do Research Brief.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem;">
+        <div style="background:#EEF4FC;border:1.5px solid #C0DCF2;border-radius:8px;padding:.875rem;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:.5rem;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1565A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><polyline points="4.5,8 7,10.5 11.5,5.5"/></svg>
+            <strong style="font-size:13px;color:#1565A0">C — Certezas</strong>
+          </div>
+          <p style="font-size:11.5px;color:#3D4F63;line-height:1.5;margin-bottom:.625rem;">Fatos com evidência: dados existentes, métricas conhecidas, feedbacks documentados.</p>
+          <div style="background:#fff;border-radius:6px;padding:.5rem .75rem;border:1px solid #C0DCF2;font-size:11px;font-style:italic;color:#1A2332;line-height:1.5;">"Sabemos que a taxa de conversão de Prédios é 12% — abaixo da meta de 20%."</div>
+        </div>
+        <div style="background:#E4F5F5;border:1.5px solid #A8DADA;border-radius:8px;padding:.875rem;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:.5rem;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1E8E8E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><line x1="8" y1="5" x2="8" y2="9"/><circle cx="8" cy="11.5" r="0.7" fill="#1E8E8E" stroke="none"/></svg>
+            <strong style="font-size:13px;color:#1E8E8E">S — Suposições</strong>
+          </div>
+          <p style="font-size:11.5px;color:#3D4F63;line-height:1.5;margin-bottom:.625rem;">Hipóteses do time sem validação: crenças que guiam decisões sem base concreta.</p>
+          <div style="background:#fff;border-radius:6px;padding:.5rem .75rem;border:1px solid #A8DADA;font-size:11px;font-style:italic;color:#1A2332;line-height:1.5;">"Acreditamos que síndicos não entendem o custo-benefício do gás vs. energia elétrica."</div>
+        </div>
+        <div style="background:#EAF4E0;border:1.5px solid #B5D99A;border-radius:8px;padding:.875rem;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:.5rem;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#4A8C2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M5.5,6.5 C5.5,4.5 10.5,4.5 10.5,7 C10.5,8.8 8,8.8 8,10.2"/><circle cx="8" cy="12" r="0.7" fill="#4A8C2A" stroke="none"/></svg>
+            <strong style="font-size:13px;color:#4A8C2A">D — Dúvidas</strong>
+          </div>
+          <p style="font-size:11.5px;color:#3D4F63;line-height:1.5;margin-bottom:.625rem;">Perguntas abertas que representam risco — guiam toda a fase de pesquisa.</p>
+          <div style="background:#fff;border-radius:6px;padding:.5rem .75rem;border:1px solid #B5D99A;font-size:11px;font-style:italic;color:#1A2332;line-height:1.5;">"Não sabemos em qual etapa da jornada o síndico perde interesse e por que não agenda."</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:8px;background:#F4F5F7;border-radius:8px;padding:.875rem 1rem;font-size:12px;color:#3D4F63;line-height:1.6;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1565A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><circle cx="8" cy="8" r="6.5"/><line x1="8" y1="5" x2="8" y2="8.5"/><circle cx="8" cy="11" r="0.7" fill="#1565A0" stroke="none"/></svg>
+        <div><strong style="color:#1A2332;">Como usar no kickoff:</strong> liste as Certezas → exponha as Suposições → mapeie as Dúvidas → priorize as dúvidas mais arriscadas. Elas viram as perguntas centrais do Research Brief.</div>
+      </div>
+
+      <div style="border-top:1px solid #DDE2E8;margin:1.25rem 0 1rem;"></div>
+      <div class="slabel">Empresas que aplicam este processo</div>
+      <div class="refs-mini">
+        <span class="ref-mini intl">Amazon</span>
+        <span class="ref-mini intl">Google</span>
+        <span class="ref-mini br">Nubank</span>
+        <span class="ref-mini br">Itaú</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2 — PESQUISA -->
+<div id="modal2" class="modal-overlay" onclick="closeOnOverlay(event, 'modal2')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="m-eyebrow">Fase 02 — Exemplo prático</div>
+        <h3>Pesquisa na prática</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal2')" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-scenario">
+        <div class="m-label">Contexto</div>
+        <p>Com o Research Brief aprovado, o time vai a campo para entender a jornada real dos consultores e dos síndicos — sem levar soluções na cabeça.</p>
+      </div>
+      <div class="m-steps">
+        <div class="m-step">
+          <div class="m-step-num">1</div>
+          <div class="m-step-text">
+            <strong>Shadowing com 2 consultores (GEMBA)</strong>
+            <span>Designer acompanha o consultor numa visita real a um síndico. Observa: quais materiais ele usa, em que momento perde o interesse do síndico, quais perguntas não consegue responder na hora.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">2</div>
+          <div class="m-step-text">
+            <strong>Entrevistas em profundidade — 5 consultores, 5 síndicos</strong>
+            <span>Perguntas sobre o passado: "Me conta a última vez que você foi visitar um síndico. O que aconteceu?" Nenhuma pergunta sobre solução ou produto — só sobre a experiência real.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">3</div>
+          <div class="m-step-text">
+            <strong>Análise de dados quantitativos</strong>
+            <span>Taxa de conversão por etapa do funil no Salesforce, volume de leads que não avançam para visita técnica, tempo médio entre lead e primeiro contato. Quanti confirma (ou questiona) o que o quali encontrou.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">4</div>
+          <div class="m-step-text">
+            <strong>Análise de tickets de suporte e CX</strong>
+            <span>Quais dúvidas os síndicos mais fazem por telefone? Quais objeções aparecem com mais frequência? Dados de atendimento revelam padrões que a equipe comercial não enxerga.</span>
+          </div>
+        </div>
+      </div>
+      <div class="m-output">
+        <div class="m-label">Saída desta fase</div>
+        <p>Notas brutas de entrevistas, gravações (com consentimento), dados de funil exportados e relatório de tickets. Matéria-prima para a síntese — ainda não é insight.</p>
+      </div>
+      <div class="m-tip">
+        <i class="ti ti-bulb" aria-hidden="true"></i>
+        <span><strong>Dica iFood:</strong> o time de produto vai às ruas com entregadores para entender a jornada real. Nenhum dado de analytics substituiu o que aprenderam em 2 horas de observação no campo.</span>
+      </div>
+      <div class="slabel">Empresas que aplicam este processo</div>
+      <div class="refs-mini">
+        <span class="ref-mini intl">Spotify</span>
+        <span class="ref-mini intl">Airbnb</span>
+        <span class="ref-mini br">iFood</span>
+        <span class="ref-mini br">Nubank</span>
+        <span class="ref-mini intl">IDEO</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3 — SÍNTESE -->
+<div id="modal3" class="modal-overlay" onclick="closeOnOverlay(event, 'modal3')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="m-eyebrow">Fase 03 — Exemplo prático</div>
+        <h3>Síntese na prática</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal3')" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-scenario">
+        <div class="m-label">Contexto</div>
+        <p>O time coletou 10 entrevistas, 2 shadowing e dados de funil. Agora precisa transformar isso tudo em algo acionável — sem perder a profundidade do que ouviu.</p>
+      </div>
+      <div class="m-steps">
+        <div class="m-step">
+          <div class="m-step-num">1</div>
+          <div class="m-step-text">
+            <strong>Affinity mapping (3–4h em grupo)</strong>
+            <span>Cada frase relevante de entrevista vai para um post-it. O time agrupa silenciosamente por temas emergentes. Sem votação ainda — só agrupamento. Padrões surgem naturalmente quando 10 entrevistas dizem a mesma coisa.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">2</div>
+          <div class="m-step-text">
+            <strong>Escrita de insights (não dados)</strong>
+            <span>Um insight é uma interpretação: "Síndicos não confiam em promessas de economia sem ver uma simulação personalizada do prédio deles" — não "7 síndicos mencionaram preço".</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">3</div>
+          <div class="m-step-text">
+            <strong>Mapa de jornada consolidado</strong>
+            <span>Etapas: Prospecção → Primeiro contato → Visita técnica → Proposta → Decisão. Para cada etapa: o que o síndico pensa, sente, faz; o que o consultor faz; os pontos de atrito.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">4</div>
+          <div class="m-step-text">
+            <strong>HMW statements gerados a partir dos insights</strong>
+            <span>"Como poderíamos ajudar o consultor a mostrar a economia específica do prédio antes da visita técnica?" — cada HMW abre espaço para múltiplas soluções na fase de ideação.</span>
+          </div>
+        </div>
+      </div>
+      <div class="m-output">
+        <div class="m-label">Saída desta fase</div>
+        <p>Insights report com 6 insights priorizados, mapa de jornada e 8 HMW statements prontos para a sessão de ideação. Apresentados ao LD e aprovados antes de seguir.</p>
+      </div>
+      <div class="m-tip">
+        <i class="ti ti-bulb" aria-hidden="true"></i>
+        <span><strong>Dica Google Ventures:</strong> o affinity mapping do Design Sprint é feito em silêncio para evitar que vozes dominantes influenciem os agrupamentos. Cada pessoa lê e move seus próprios post-its.</span>
+      </div>
+      <div class="m-quote">
+        <p>Um insight não é um dado. É uma interpretação que revela uma necessidade humana não atendida de uma forma que aponta para uma direção de ação.</p>
+        <cite>— IDEO, Design Thinking Field Guide</cite>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4 — IDEAÇÃO -->
+<div id="modal4" class="modal-overlay" onclick="closeOnOverlay(event, 'modal4')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="m-eyebrow">Fase 04 — Exemplo prático</div>
+        <h3>Ideação na prática</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal4')" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-scenario">
+        <div class="m-label">Contexto</div>
+        <p>Com 8 HMW statements em mãos, o time (PM, Design, Tech Lead + alguém de Vendas) se reúne para uma sessão de ideação de meio dia.</p>
+      </div>
+      <div class="m-steps">
+        <div class="m-step">
+          <div class="m-step-num">1</div>
+          <div class="m-step-text">
+            <strong>Lightning demos (20 min)</strong>
+            <span>Cada pessoa mostra 2–3 exemplos de produtos ou serviços que resolvem problemas parecidos de forma interessante — dentro ou fora do setor de energia. Inspira sem ancorar em uma solução.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">2</div>
+          <div class="m-step-text">
+            <strong>Crazy 8s — 8 min, 8 ideias por pessoa</strong>
+            <span>Cada um dobra um papel em 8 quadrantes e esboça 8 ideias diferentes para o HMW principal. Sem julgamento, sem justificativa. Quantidade é o objetivo aqui — não qualidade.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">3</div>
+          <div class="m-step-text">
+            <strong>Apresentação silenciosa + dot voting</strong>
+            <span>Cada pessoa apresenta seus esboços em 1 min. O time dá pontos (sem debate) nas ideias mais promissoras. As 3–4 ideias com mais pontos avançam para refinamento.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">4</div>
+          <div class="m-step-text">
+            <strong>ICE scoring nas ideias finalistas</strong>
+            <span>Cada ideia recebe nota de 1–10 em Impact (impacto no problema), Confidence (nível de certeza) e Ease (facilidade de testar). A ideia com maior ICE vira protótipo na fase de validação.</span>
+          </div>
+        </div>
+      </div>
+      <div class="m-output">
+        <div class="m-label">Saída desta fase</div>
+        <p>3 hipóteses priorizadas por ICE scoring, com esboços de como seriam testadas. Não são decisões — são hipóteses. A com maior pontuação: "Calculadora de economia personalizada por endereço do prédio dentro do Gaspar".</p>
+      </div>
+      <div class="m-tip">
+        <i class="ti ti-bulb" aria-hidden="true"></i>
+        <span><strong>Dica iFood:</strong> nas hack weeks, o critério de saída não é "está bonito" — é "aprendemos algo sobre o usuário que não sabíamos antes?" Isso libera o time para experimentar sem medo.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 5 — VALIDAÇÃO -->
+<div id="modal5" class="modal-overlay" onclick="closeOnOverlay(event, 'modal5')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="m-eyebrow">Fase 05 — Exemplo prático</div>
+        <h3>Validação na prática</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal5')" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-scenario">
+        <div class="m-label">Contexto</div>
+        <p>A hipótese saída da ideação: "Se o consultor mostrar ao síndico uma simulação de economia personalizada para o endereço dele, a taxa de agendamento de visita técnica vai aumentar."</p>
+      </div>
+      <div class="m-steps">
+        <div class="m-step">
+          <div class="m-step-num">1</div>
+          <div class="m-step-text">
+            <strong>Definição da hipótese estruturada</strong>
+            <span>"Acreditamos que síndicos agendam visita técnica com mais frequência quando recebem uma simulação de economia personalizada. Saberemos que é verdade quando a taxa de agendamento subir de X% para Y% em um piloto com 20 síndicos."</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">2</div>
+          <div class="m-step-text">
+            <strong>Protótipo clicável em Figma (2 dias)</strong>
+            <span>Não é a feature real — é uma simulação de como seria. Fluxo: consultor insere endereço → sistema mostra estimativa de economia → botão "Enviar para o síndico". Tela simples, sem preocupação estética.</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">3</div>
+          <div class="m-step-text">
+            <strong>Teste com 5 consultores reais</strong>
+            <span>"Use isso como se estivesse em uma visita a um síndico." O facilitador observa sem intervir. Onde o consultor hesita? O que ele acha que o síndico vai perguntar? O que falta na tela?</span>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-step-num">4</div>
+          <div class="m-step-text">
+            <strong>Análise e decisão</strong>
+            <span>4 de 5 consultores disseram que usariam a ferramenta. 3 apontaram que faltava o campo de "número de unidades". 1 disse que o síndico ia perguntar sobre custo de conversão. Iterar antes de desenvolver.</span>
+          </div>
+        </div>
+      </div>
+      <div class="m-output">
+        <div class="m-label">Saída desta fase</div>
+        <p>Hipótese validada com ajustes identificados. Time vai para desenvolvimento com clareza: o que construir, por que, e qual a métrica de sucesso que vai medir no piloto real.</p>
+      </div>
+      <div class="m-tip">
+        <i class="ti ti-bulb" aria-hidden="true"></i>
+        <span><strong>Dica Dropbox:</strong> o produto era um vídeo de 3 minutos mostrando como o serviço funcionaria — sem nenhuma linha de código escrita. A lista de espera que gerou validou a demanda antes de qualquer investimento em tecnologia.</span>
+      </div>
+      <div class="m-quote">
+        <p>O risco não é lançar rápido. O risco é construir a coisa certa de forma lenta demais para importar.</p>
+        <cite>— Eric Ries, The Lean Startup</cite>
+      </div>
+      <div class="slabel">Empresas que aplicam este processo</div>
+      <div class="refs-mini">
+        <span class="ref-mini intl">Airbnb</span>
+        <span class="ref-mini intl">Dropbox</span>
+        <span class="ref-mini br">Nubank</span>
+        <span class="ref-mini intl">Spotify</span>
+        <span class="ref-mini br">99</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeOnOverlay(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+
+// Smooth scroll with offset for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
